@@ -84,7 +84,10 @@ class I3Workspaces(Workspaces):
             case "empty":
                 self.workspace_destroyed(ws_id)
             case "urgent":
-                self.urgent(ws_id)
+                if workspace_data.get("urgent", False):
+                    self.urgent(ws_id)
+                elif btn := self._buttons.get(ws_id):
+                    btn.urgent = False
 
         return logger.debug(f"[I3Workspaces] Event: {change}, Workspace ID: {ws_id}")
 
